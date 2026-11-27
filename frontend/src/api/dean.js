@@ -1,0 +1,46 @@
+import api from './client';
+
+export const deanApi = {
+  getDashboard: (params) => api.get('/dean/dashboard', params),
+  getLiveStatus: (params) => api.get('/dean/live-status', params),
+  getLiveClasses: (params) => api.get('/dean/live-classes', params),
+  getVenuesStatus: (params) => api.get('/dean/venues-status', params),
+  getFacultyStatus: (params) => api.get('/dean/faculty-status', params),
+  search: (q, category = 'ALL', limit, types, options = {}) =>
+    api.get('/dean/search', { q, category, limit, types }, options),
+  unifiedSearch: (params, options = {}) => api.get('/search', params, options),
+  getFacultyList: (params) => api.get('/dean/faculty', params),
+  getFacultyDetails: (id) => api.get(`/dean/faculty/${id}`),
+  getSubjectList: () => api.get('/dean/subjects'),
+  getSubjectDetails: (id) => api.get(`/dean/subjects/${id}`),
+  getClassroomList: () => api.get('/dean/classrooms'),
+  getClassroomDetails: (id) => api.get(`/dean/classrooms/${id}`),
+  getLabList: () => api.get('/dean/labs'),
+  getLabDetails: (id) => api.get(`/dean/labs/${id}`),
+  getAuditoriumList: () => api.get('/dean/auditoriums'),
+  getAuditoriumDetails: (id) => api.get(`/dean/auditoriums/${id}`),
+  getSemesterList: () => api.get('/dean/semesters'),
+  getSemesterDetails: (id) => api.get(`/dean/semesters/${id}`),
+  getSectionList: () => api.get('/dean/sections'),
+  getSectionDetails: (id) => api.get(`/dean/sections/${id}`),
+  getMasterTimetable: (params) => api.get('/dean/timetable', params),
+  getQuickSearch: (q) => api.get('/dean/quick-search', { q }),
+  getClassWiseSearch: (params) => api.get('/dean/class-wise', params),
+  getRoomWiseSearch: (params) => api.get('/dean/room-wise', params),
+  getFacultyWiseSearch: (params) => api.get('/dean/faculty-wise', params),
+  getFreeRoomsSearch: (params) => api.get('/dean/free-rooms', params),
+  getCurrentStatusSearch: (q) => api.get('/dean/current-status', { q }),
+  getSubstitutions: (params) => api.get('/dean/substitutions', params),
+  getSubstitutionById: (id) => api.get(`/dean/substitutions/${id}`),
+  getAvailableSubstitutes: (params) => api.get('/dean/available-substitutes', params),
+  modifySubstitution: (id, data) => api.put(`/dean/substitutions/${id}`, data),
+  getFacultyWorkload: (params) => api.get('/dean/faculty-workload', params),
+  getFacultyWorkloadDetails: (id, params) => api.get(`/dean/faculty-workload/${id}`, params),
+  getRoomAvailability: (params) => api.get('/dean/room-availability', params),
+  getTimetableFilters: () => api.get('/dean/timetable-filters'),
+  createTimetableSlot: (data) => api.post('/dean/timetable', data),
+  updateTimetableSlot: (id, data) => api.put(`/dean/timetable/${id}`, data),
+  deleteTimetableSlot: (id) => api.delete(`/dean/timetable/${id}`)
+};
+
+export default deanApi;

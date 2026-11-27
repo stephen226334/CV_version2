@@ -1,0 +1,48 @@
+# Environment variables & secrets (keep example templates tracked)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Dependencies
+node_modules/
+
+# Build outputs & caches
+dist/
+dist-ssr/
+coverage/
+.vite/
+
+# Local MongoDB data & database dumps
+data/
+mongodb_data/
+*.dump
+*.bson
+
+# Logs & temporary runtime artifacts
+*.log
+mongod.log
+mongod.log.*
+temp_chrome_data/
+
+# Private keys & certificates
+*.pem
+*.key
+*.cert
+
+# OS, Editor & Office temporary files
+~$*
+.DS_Store
+Thumbs.db
+*.local
+
+# Ad-hoc local scratch scripts
+backend/scratch_*.js
+
+# Local reference images (untracked local reference captures)
+docs/screenshots/reference-whatsapp.jpeg
+docs/screenshots/reference-timetable-workflow.png
